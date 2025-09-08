@@ -1,0 +1,10 @@
+<nav>
+    <%= link_to "View All Events", events_path %>
+    <%= link_to "Create New Event", new_event_path %>
+</nav>
+
+<h1><%= @event.title %></h1>
+
+<p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
+<p><strong>Location:</strong> <%= @event.location %></p>
+<p><strong>Creator:</strong> <%= @event.creator.email %></p>

@@ -1,0 +1,13 @@
+<nav>
+    <%= link_to "Create New Event", new_event_path %>
+</nav>
+
+<h1>All Events:<h1>
+
+<ul>
+  <% @events.each do |event| %>
+    <li>
+      <%= link_to event.title, event.date, event_path(event) %>
+    </li>
+  <% end %>
+</ul>

@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "attendances/create"
+  get "attendances/destroy"
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
@@ -8,8 +10,11 @@ Rails.application.routes.draw do
 
   root "events#index"
 
-  resources :events
-  resources :users, only: [:show]
+  resources :users, only: [:show] #GET /users/:id
+  resources :events do #GET events#index, events#new, events#show, POST events#create
+    post "attend", to: "attendances#create" #POST /events/:event_id/attend
+    delete "leave", to: "attendances#destroy" #DELETE /events/:event_id/leave
+  end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

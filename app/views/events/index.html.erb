@@ -7,7 +7,7 @@
 <ul>
   <% @events.each do |event| %>
     <li>
-      <%= link_to event.title, event.date, event_path(event) %>
+      <%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %>
     </li>
   <% end %>
 </ul>

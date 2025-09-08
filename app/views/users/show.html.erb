@@ -13,3 +13,29 @@
 <% else %>
   <p>This user hasn't created any events yet.</p>
 <% end %>
+
+<h2>Upcoming Events:</h2>
+<% if @upcoming_attended_events.any? %>
+  <ul>
+    <% @upcoming_attended_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No upcoming events.</p>
+<% end %>
+
+<h2>Past Events:</h2>
+<% if @past_attended_events.any? %>
+  <ul>
+    <% @past_attended_events.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No past events.</p>
+<% end %>

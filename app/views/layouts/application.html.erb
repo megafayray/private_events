@@ -35,7 +35,7 @@
             <% if current_user %>
               <li><%= link_to "YOUR PROFILE", user_path(current_user) %></li>
               <li><%=link_to "PLAN NEW EVENT", new_event_path %></li>
-              <%= button_to "LOG OUT", destroy_user_session_path, method: :delete %>
+              <li><%= button_to "LOG OUT", destroy_user_session_path, method: :delete %></li>
             <% else %>
               <li><%= link_to "LOG IN", new_user_session_path %></li>
             <% end %>

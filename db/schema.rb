@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_09_11_183040) do
+ActiveRecord::Schema[8.0].define(version: 2025_09_11_213341) do
   create_table "attendances", force: :cascade do |t|
     t.integer "event_id", null: false
     t.datetime "created_at", null: false
@@ -27,6 +27,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_09_11_183040) do
     t.datetime "updated_at", null: false
     t.integer "creator_id"
     t.string "title"
+    t.boolean "private", default: false, null: false
   end
 
   create_table "invitations", force: :cascade do |t|

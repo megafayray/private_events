@@ -2,7 +2,19 @@ class EventsController < ApplicationController
   before_action :authenticate_user!, only: [:new, :create]
 
     def index
-      @events = Event.all
+      # @events = Event.all
+
+      if current_user
+        # Show public events + private events created by user or invited to user
+        @events = Event.public_events.or(
+          Event.where(private: true)
+               .where('creator_id = ? OR id IN (?)', current_user.id, current_user.invited_events.select(:id))
+        )
+      else
+        # Only show public events to non-logged-in users
+        @events = Event.public_events
+      end
+
       @past_events = Event.past
       @upcoming_events = Event.upcoming
     end
@@ -29,9 +41,24 @@ class EventsController < ApplicationController
       @users = User.where.not(id: @event.invitees.pluck(:id)) # exclude already invited users
     end
 
+    def update
+      @event = Event.find(params[:id])
+
+      # Ensure only the creator can update the event
+      if @event.creator == current_user
+        if @event.update(event_params)
+          redirect_to @event, notice: "Event updated successfully."
+        else
+          render :edit, alert: "Failed to update event."
+        end
+      else
+        redirect_to events_path, alert: "You are not authorized to edit this event."
+      end
+    end
+
     private
 
     def event_params
-      params.require(:event).permit(:title, :location, :date)
+      params.require(:event).permit(:title, :location, :date, :private)
     end
 end

@@ -3,6 +3,7 @@
 <p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
 <p><strong>Location:</strong> <%= @event.location %></p>
 <p><strong>Creator:</strong> <%= @event.creator.email %></p>
+<p><strong>Visibility:</strong> <%= @event.private ? "Private" : "Public" %></p>
 
 <p><strong>Attendees:</strong></p>
 <ul>
@@ -38,5 +39,15 @@
       </div>
     <% end %>
     <%= submit_tag "Send Invitations" %>
+  <% end %>
+<% end %>
+
+<% if current_user == @event.creator %>
+  <%= form_with model: @event, local: true do |f| %>
+    <div>
+      <%= f.label :private, "Make this event private?" %>
+      <%= f.check_box :private %>
+    </div>
+    <%= f.submit "Update Visibility" %>
   <% end %>
 <% end %>

@@ -8,4 +8,7 @@ class Event < ApplicationRecord
   
   scope :past, -> { where("date < ?", Date.today) }
   scope :upcoming, -> { where("date >= ?", Date.today) }
+
+  scope :public_events, -> { where(private: false) }
+  scope :private_events, -> { where(private: true) }
 end

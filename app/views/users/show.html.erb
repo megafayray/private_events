@@ -11,7 +11,20 @@
     <% end %>
   </ul>
 <% else %>
-  <p>This user hasn't created any events yet.</p>
+  <p>You haven't created any events yet.</p>
+<% end %>
+
+<h2>Outstanding Invitations:</h2>
+<% if @outstanding_invites.any? %>
+  <ul>
+    <% @outstanding_invites.each do |event| %>
+      <li>
+        <%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No outstanding invitations.</p>
 <% end %>
 
 <h2>Upcoming Events:</h2>

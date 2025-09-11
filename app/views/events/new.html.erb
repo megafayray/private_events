@@ -1,8 +1,4 @@
-<nav>
-    <%= link_to "View All Events", events_path %>
-</nav>
-
-<h1>New Event</h1>
+<h2>New Event</h2>
 
 <%= form_with model: @event, local: true do |form| %>
   <% if @event.errors.any? %>

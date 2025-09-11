@@ -23,6 +23,27 @@
   </head>
 
   <body>
+    <% flash.each do |key, value| %>
+      <p class="flash <%= key %>"><%= value %></p>
+    <% end %>
+
+    <header class="navbar  navbar-inverse">
+      <div class="navbar-class">
+        <div class="container">
+          <ul class="nav navbar-nav">
+            <li><%=link_to "ALL EVENTS", events_path %></li>
+            <% if current_user %>
+              <li><%= link_to "YOUR PROFILE", user_path(current_user) %></li>
+              <li><%=link_to "PLAN NEW EVENT", new_event_path %></li>
+              <%= button_to "LOG OUT", destroy_user_session_path, method: :delete %>
+            <% else %>
+              <li><%= link_to "LOG IN", new_user_session_path %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </header>
+    
     <%= yield %>
   </body>
 </html>

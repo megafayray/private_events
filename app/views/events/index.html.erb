@@ -1,13 +1,10 @@
-<nav>
-    <%= link_to "Create New Event", new_event_path %>
-</nav>
+<h2>Upcoming Events:</h2>
 
-<h1>All Events:<h1>
+<% @upcoming_events.each do |event| %>
+  <li><%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %></li>
+<% end %>
 
-<ul>
-  <% @events.each do |event| %>
-    <li>
-      <%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %>
-    </li>
-  <% end %>
-</ul>
+<h2>Past Events:</h2>
+<% @past_events.each do |event| %>
+  <li><%= link_to event.title, event_path(event) %> — <%= event.date.strftime("%B %d, %Y") %></li>
+<% end %>

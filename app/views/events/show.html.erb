@@ -1,9 +1,4 @@
-<nav>
-    <%= link_to "View All Events", events_path %>
-    <%= link_to "Create New Event", new_event_path %>
-</nav>
-
-<h1><%= @event.title %></h1>
+<h2><%= @event.title %></h2>
 
 <p><strong>Date:</strong> <%= @event.date.strftime("%B %d, %Y") %></p>
 <p><strong>Location:</strong> <%= @event.location %></p>
@@ -16,8 +11,32 @@
   <% end %>
 </ul>
 
-<% if current_user && !@event.attendees.include?(current_user) %>
-  <%= button_to "Attend Event", attend_event_path(@event), method: :post %>
-<% elsif current_user %>
-  <%= button_to "Leave Event", leave_event_path(@event), method: :delete %>
+<p><strong>Invitees:</strong></p>
+<ul>
+  <% @event.invitees.each do |invitee| %>
+    <li><%= invitee.name %></li>
+  <% end %>
+</ul>
+
+<%# The following displays Attend button if the user isn't an attendee and is invited %>
+<%# and if they are an attendee, it displays a Leave button%>
+
+<% if current_user && !@event.attendees.include?(current_user) && (@event.invitees.include?(current_user) || @event.creator == current_user) %>
+  <%= button_to "Attend Event", event_attend_path(@event), method: :post %>
+<% elsif current_user && @event.attendees.include?(current_user) %>
+  <%= button_to "Leave Event", event_leave_path(@event), method: :delete %>
+<% end %>
+
+<% if current_user == @event.creator %>
+  <h3>Invite Users to This Event</h3>
+
+  <%= form_with url: event_invite_multiple_path(@event), method: :post do %>
+    <% @users.each do |user| %>
+      <div>
+        <%= check_box_tag "user_ids[]", user.id %>
+        <%= label_tag "user_ids_#{user.id}", user.email %>
+      </div>
+    <% end %>
+    <%= submit_tag "Send Invitations" %>
+  <% end %>
 <% end %>

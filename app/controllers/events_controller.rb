@@ -1,5 +1,5 @@
 class EventsController < ApplicationController
-  before_action :authenticate_user!, only: [:new, :create]
+  before_action :authenticate_user!, only: [ :new, :create ]
 
     def index
       # @events = Event.all
@@ -8,7 +8,7 @@ class EventsController < ApplicationController
         # Show public events + private events created by user or invited to user
         @events = Event.public_events.or(
           Event.where(private: true)
-               .where('creator_id = ? OR id IN (?)', current_user.id, current_user.invited_events.select(:id))
+               .where("creator_id = ? OR id IN (?)", current_user.id, current_user.invited_events.select(:id))
         )
       else
         # Only show public events to non-logged-in users
@@ -26,10 +26,10 @@ class EventsController < ApplicationController
     def create
       @event = current_user.created_events.build(event_params)
       if @event.save
-        #routes to events#index
+        # routes to events#index
         redirect_to event_path(@event), notice: "Event created successfully."
-        #could do the below to route to the newly created event's page,
-        #event_path(@event) → /events/:id → events#show
+        # could do the below to route to the newly created event's page,
+        # event_path(@event) → /events/:id → events#show
         # redirect_to event_path(@event), notice: "Event created successfully."
       else
         render :new

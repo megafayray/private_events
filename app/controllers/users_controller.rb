@@ -8,7 +8,7 @@ class UsersController < ApplicationController
     @outstanding_invites = @user.invited_events.select do |event|
       !event.attendees.include?(@user) && event.date.future?
     end
-    
+
     @upcoming_attended_events = @attended_events.where("date > ?", Date.today)
     @past_attended_events = @attended_events.where("date <= ?", Date.today)
   end

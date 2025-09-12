@@ -8,8 +8,8 @@ Create rails app and set up GitHub
 1) rails new private_events
 2) cd private_events
 3) To avoid GitHub actions running tests prematurely and sending run fail emails:
-a) cd .github/workflows
-b) code ci.yml and comment out lines related to testing
+    a) cd .github/workflows
+    b) code ci.yml and comment out lines related to testing
 4) Create GitHub repo
 5) git add .
 6) git commit -m "Initial commit"
@@ -24,7 +24,7 @@ Create models and controllers
 5) code config/routes.rb
 6) Add "resources :events" to set up crud routes
 7) bin/rails generate controller Events
-7a) Add index function to controller
+    a) Add index function to controller
 8) touch app/views/events/index.html.erb
 
 Set up Devise
@@ -102,3 +102,11 @@ Displaying flash messages
 2) <% flash.each do |key, value| %>
       <p class="flash <%= key %>"><%= value %></p>
     <% end %>
+
+Rubocop linting
+1) bundle install
+    Installs the gems linked to in Gemfile and locks versions
+2) bundle exec rubocop
+    Runs rubocop linting using the correct versions specific to the project
+3) bundle exec rubocop -a
+    Safely autocorrects, so corrections won't change the semantics of the code and will be fully equivalent to what you had written
